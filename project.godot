@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Christmas Game"
+run/main_scene="uid://d2oa3jmfb4yjb"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -29,6 +30,7 @@ folder_colors={
 "res://Assets/": "yellow",
 "res://Globals/": "blue",
 "res://Scenes/": "orange",
+"res://Scenes/PLACEHOLDERS BORRAR/": "red",
 "res://Scripts/": "purple"
 }
 
