@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bbr8abmjtw6d2" path="res://Scenes/PLACEHOLDERS BORRAR/character_placeholder.tscn" id="2_4dpyx"]
 [ext_resource type="PackedScene" uid="uid://d3nfu5vtg7wug" path="res://Scenes/PLACEHOLDERS BORRAR/warning_sign.tscn" id="3_3mqfk"]
 [ext_resource type="PackedScene" uid="uid://q3x8uu17268w" path="res://Scenes/PLACEHOLDERS BORRAR/button_panel_placeholder.tscn" id="4_iixi8"]
+[ext_resource type="PackedScene" uid="uid://cegdf1neyl6o6" path="res://Scenes/PLACEHOLDERS BORRAR/minigame_debug_placeholder.tscn" id="5_cyadu"]
 
 [node name="Level1" type="Node2D" unique_id=592384560]
 
@@ -21,7 +22,6 @@ position = Vector2(66, 295)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=35491649]
 
 [node name="ButtonPanelPLACEHOLDER" parent="CanvasLayer" unique_id=981803617 instance=ExtResource("4_iixi8")]
-anchors_preset = 0
 anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 0.0
@@ -31,3 +31,12 @@ offset_right = 1152.0
 offset_bottom = 648.0
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="MinigameDebugPLACEHOLDER" parent="CanvasLayer" unique_id=798921468 instance=ExtResource("5_cyadu")]
+visible = false
+
+[node name="WarningTimer" type="Timer" parent="." unique_id=566706484]
+wait_time = 30.0
+autostart = true
+
+[connection signal="timeout" from="WarningTimer" to="GameManager" method="_on_warning_timer_timeout"]
