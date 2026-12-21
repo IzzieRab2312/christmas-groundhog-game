@@ -4,15 +4,18 @@
 [ext_resource type="PackedScene" uid="uid://bbr8abmjtw6d2" path="res://Scenes/PLACEHOLDERS BORRAR/character_placeholder.tscn" id="2_4dpyx"]
 [ext_resource type="PackedScene" uid="uid://d3nfu5vtg7wug" path="res://Scenes/UI Elements/warning_sign.tscn" id="3_3mqfk"]
 [ext_resource type="PackedScene" uid="uid://q3x8uu17268w" path="res://Scenes/PLACEHOLDERS BORRAR/button_panel_placeholder.tscn" id="4_iixi8"]
-[ext_resource type="PackedScene" uid="uid://cegdf1neyl6o6" path="res://Scenes/PLACEHOLDERS BORRAR/minigame_debug_placeholder.tscn" id="5_cyadu"]
+[ext_resource type="PackedScene" uid="uid://pspfoayovkcg" path="res://Scenes/UI Elements/win_screen.tscn" id="6_rb0md"]
 [ext_resource type="PackedScene" uid="uid://cyyhvo1hyk8ky" path="res://Scenes/UI Elements/game_over_screen.tscn" id="6_xgxfi"]
 [ext_resource type="Script" uid="uid://dprv71pxeiblp" path="res://Scripts/game_over_manager.gd" id="7_5f3p6"]
 [ext_resource type="PackedScene" uid="uid://b7dkciu7wttea" path="res://Scenes/Components/time_left_comp.tscn" id="8_jv26f"]
+[ext_resource type="PackedScene" uid="uid://brih1h5ekrktm" path="res://Scenes/Game Parts/minigame.tscn" id="8_rb0md"]
+[ext_resource type="Script" uid="uid://bs3tgfgykqqsw" path="res://Scripts/win_manager.gd" id="10_u5ghp"]
 
 [node name="Level1" type="Node2D" unique_id=592384560]
 
-[node name="GameManager" type="Node" parent="." unique_id=1604907112]
+[node name="GameManager" type="Node" parent="." unique_id=1604907112 node_paths=PackedStringArray("minigames_array")]
 script = ExtResource("1_tlcug")
+minigames_array = [NodePath("../Minigames/Minigame1"), NodePath("../Minigames/Minigame2"), NodePath("../Minigames/Minigame3")]
 
 [node name="CharacterPLACEHOLDER" parent="." unique_id=494172392 instance=ExtResource("2_4dpyx")]
 position = Vector2(503, 502)
@@ -23,7 +26,29 @@ modulate = Color(1, 0, 0, 1)
 position = Vector2(66, 295)
 warning_start_timer = NodePath("../WarningStartTimer")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=35491649]
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=35491649]
+layer = 2
+
+[node name="GameOverScreen" parent="Overlay" unique_id=1095431765 instance=ExtResource("6_xgxfi")]
+visible = false
+z_index = 7
+
+[node name="WinScreen" parent="Overlay" unique_id=1832146290 instance=ExtResource("6_rb0md")]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=450830604]
+layer = 0
 
 [node name="ButtonPanelPLACEHOLDER" parent="CanvasLayer" unique_id=981803617 instance=ExtResource("4_iixi8")]
 anchor_left = 0.0
@@ -36,12 +61,6 @@ offset_bottom = 648.0
 grow_horizontal = 1
 grow_vertical = 1
 
-[node name="MinigameDebugPLACEHOLDER" parent="CanvasLayer" unique_id=798921468 instance=ExtResource("5_cyadu")]
-visible = false
-
-[node name="GameOverScreen" parent="CanvasLayer" unique_id=1095431765 instance=ExtResource("6_xgxfi")]
-visible = false
-
 [node name="GameOverManager" type="Node" parent="." unique_id=476072046]
 script = ExtResource("7_5f3p6")
 
@@ -52,5 +71,19 @@ autostart = true
 
 [node name="TimeLeftComp" parent="." unique_id=1848997278 instance=ExtResource("8_jv26f")]
 time = 120
+
+[node name="Minigames" type="Node" parent="." unique_id=1049396163]
+
+[node name="Minigame1" parent="Minigames" unique_id=404350594 instance=ExtResource("8_rb0md")]
+minigame_name = "Minigame1"
+
+[node name="Minigame2" parent="Minigames" unique_id=1271854331 instance=ExtResource("8_rb0md")]
+minigame_name = "Minigame2"
+
+[node name="Minigame3" parent="Minigames" unique_id=1153171206 instance=ExtResource("8_rb0md")]
+minigame_name = "Minigame3"
+
+[node name="WinManager" type="Node" parent="." unique_id=208821597]
+script = ExtResource("10_u5ghp")
 
 [connection signal="timeout" from="WarningStartTimer" to="GameManager" method="_on_warning_start_timer_timeout"]

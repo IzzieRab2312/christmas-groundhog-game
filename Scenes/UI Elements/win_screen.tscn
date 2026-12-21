@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://pspfoayovkcg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wfxjx"]
+
+[sub_resource type="FontVariation" id="FontVariation_d0u6y"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_stncp"]
+font = SubResource("FontVariation_d0u6y")
+font_size = 40
+font_color = Color(0, 0, 0, 1)
+
+[node name="WinScreen" type="ColorRect" unique_id=1832146290]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1829272680]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -201.0
+offset_top = -230.0
+offset_right = 201.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wfxjx")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=274005489]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=59161760]
+layout_mode = 2
+
+[node name="StatsLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=771673036]
+layout_mode = 2
+text = "STATS"
+
+[node name="WinLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=600912899]
+layout_mode = 2
+text = "WIN!!"
+label_settings = SubResource("LabelSettings_stncp")
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=307923020]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "RESTART"
+
+[node name="MainMenuButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1753611507]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Main Menu"
+
+[node name="QuitButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=819091418]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "QUIT"

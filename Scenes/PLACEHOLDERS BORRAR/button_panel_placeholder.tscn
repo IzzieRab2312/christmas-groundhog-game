@@ -29,7 +29,16 @@ theme_override_constants/margin_bottom = 10
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=677968914]
 layout_mode = 2
 
-[node name="BotonMinijuego1" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=717411780]
+[node name="Minigame1" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=717411780]
 layout_mode = 2
 text = "MINIJUEGO 1
 "
+
+[node name="Minigame2" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1237746842]
+layout_mode = 2
+text = "MINIJUEGO 2
+"
+
+[node name="Minigame3" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1619285271]
+layout_mode = 2
+text = "MINIJUEGO 3"

@@ -17,3 +17,6 @@ func time_left_round():
 
 func _process(delta:float):
 	label.text = "%02d:%02d"%time_left_round()
+
+func _on_timer_timeout() -> void:
+	SignalHub.gameOver.emit()

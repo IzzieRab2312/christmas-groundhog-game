@@ -1,12 +1,13 @@
 extends Node
 
-@onready var game_over_screen: ColorRect = $"../CanvasLayer/GameOverScreen"
-@onready var stats_label: Label = $"../CanvasLayer/GameOverScreen/PanelContainer/MarginContainer/VBoxContainer/StatsLabel"
-@onready var restart_button: Button = $"../CanvasLayer/GameOverScreen/PanelContainer/MarginContainer/VBoxContainer/RestartButton"
-@onready var main_menu_button: Button = $"../CanvasLayer/GameOverScreen/PanelContainer/MarginContainer/VBoxContainer/MainMenuButton"
-@onready var quit_button: Button = $"../CanvasLayer/GameOverScreen/PanelContainer/MarginContainer/VBoxContainer/QuitButton"
+@onready var game_over_screen: ColorRect = $"../Overlay/GameOverScreen"
+@onready var stats_label: Label = $"../Overlay/GameOverScreen/PanelContainer/MarginContainer/VBoxContainer/StatsLabel"
+@onready var restart_button: Button = $"../Overlay/GameOverScreen/PanelContainer/MarginContainer/VBoxContainer/RestartButton"
+@onready var main_menu_button: Button = $"../Overlay/GameOverScreen/PanelContainer/MarginContainer/VBoxContainer/MainMenuButton"
+@onready var quit_button: Button = $"../Overlay/GameOverScreen/PanelContainer/MarginContainer/VBoxContainer/QuitButton"
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	game_over_screen.focus_mode = Control.FOCUS_ALL
 	game_over_screen.process_mode = Node.PROCESS_MODE_ALWAYS
 	SignalHub.gameOver.connect(_on_game_over)
 	restart_button.pressed.connect(_on_restart_pressed)
