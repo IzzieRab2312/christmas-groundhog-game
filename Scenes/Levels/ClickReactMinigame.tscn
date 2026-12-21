@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cy32hnn3csg2s"]
+
+[ext_resource type="Script" uid="uid://c4dyi1aeyfvh6" path="res://Scripts/click_react_minigame.gd" id="1_r3kxf"]
+
+[node name="ClickReactMinigame" type="Control" unique_id=751784092]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_r3kxf")
+
+[node name="Objects" type="Control" parent="." unique_id=1333302494]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ClickableObject" type="Button" parent="Objects" unique_id=2005852434]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 106.0
+offset_right = 200.0
+offset_bottom = 206.0
+text = "Object"
+
+[node name="Objectives" type="Control" parent="." unique_id=1075407866]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ReactiveObjective1" type="Button" parent="Objectives" unique_id=140862182]
+layout_mode = 0
+offset_left = 273.0
+offset_top = 104.0
+offset_right = 373.0
+offset_bottom = 204.0
+text = "Objective 1"
+
+[node name="ReactiveObjective2" type="Button" parent="Objectives" unique_id=1610710214]
+layout_mode = 0
+offset_left = 404.0
+offset_top = 106.0
+offset_right = 504.0
+offset_bottom = 206.0
+text = "Objective 2"
+
+[node name="ReactiveObjective3" type="Button" parent="Objectives" unique_id=177098307]
+layout_mode = 0
+offset_left = 538.0
+offset_top = 106.0
+offset_right = 638.0
+offset_bottom = 206.0
+text = "Objective 3"
+
+[node name="UI" type="Control" parent="." unique_id=1155974500]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="FeedbackLabel" type="Label" parent="UI" unique_id=1122711009]
+layout_mode = 0
+offset_left = 253.0
+offset_top = 12.0
+offset_right = 365.0
+offset_bottom = 35.0
+text = "Click an object"
