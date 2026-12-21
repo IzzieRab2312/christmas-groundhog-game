@@ -6,6 +6,8 @@ extends Node
 @onready var button_panel_placeholder: ColorRect = $"../CanvasLayer/ButtonPanelPLACEHOLDER"
 @onready var minigame_button : Button = $"../CanvasLayer/ButtonPanelPLACEHOLDER/PanelContainer/MarginContainer/VBoxContainer/BotonMinijuego1"
 @onready var death_timer: Timer=$"../WarningSign/DeathTimer"
+
+
 ##Variables que borraremos después
 #Esto de minigame finished o failed se considerará si se pierde el tiempo o se sale del
 #minijuego, no con un boton como ahora mismo esto es para simplificar primero.
