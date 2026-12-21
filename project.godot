@@ -27,7 +27,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/cheatsheet_viewer/CheatsheetViewer-c41d27d7164293bd56928ac70389389c0e7833e2/addons/cheatsheet_viewer/plugin.cfg")
+enabled=PackedStringArray()
 
 [file_customization]
 

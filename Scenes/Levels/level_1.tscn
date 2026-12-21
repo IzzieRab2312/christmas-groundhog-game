@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://djhrm8ncsrkwq" path="res://Scripts/game_manager.gd" id="1_tlcug"]
 [ext_resource type="PackedScene" uid="uid://bbr8abmjtw6d2" path="res://Scenes/PLACEHOLDERS BORRAR/character_placeholder.tscn" id="2_4dpyx"]
-[ext_resource type="PackedScene" uid="uid://d3nfu5vtg7wug" path="res://Scenes/PLACEHOLDERS BORRAR/warning_sign.tscn" id="3_3mqfk"]
+[ext_resource type="PackedScene" uid="uid://d3nfu5vtg7wug" path="res://Scenes/UI Elements/warning_sign.tscn" id="3_3mqfk"]
 [ext_resource type="PackedScene" uid="uid://q3x8uu17268w" path="res://Scenes/PLACEHOLDERS BORRAR/button_panel_placeholder.tscn" id="4_iixi8"]
 [ext_resource type="PackedScene" uid="uid://cegdf1neyl6o6" path="res://Scenes/PLACEHOLDERS BORRAR/minigame_debug_placeholder.tscn" id="5_cyadu"]
+[ext_resource type="PackedScene" uid="uid://cyyhvo1hyk8ky" path="res://Scenes/UI Elements/game_over_screen.tscn" id="6_xgxfi"]
+[ext_resource type="Script" uid="uid://dprv71pxeiblp" path="res://Scripts/game_over_manager.gd" id="7_5f3p6"]
 
 [node name="Level1" type="Node2D" unique_id=592384560]
 
@@ -35,6 +37,12 @@ grow_vertical = 1
 
 [node name="MinigameDebugPLACEHOLDER" parent="CanvasLayer" unique_id=798921468 instance=ExtResource("5_cyadu")]
 visible = false
+
+[node name="GameOverScreen" parent="CanvasLayer" unique_id=1095431765 instance=ExtResource("6_xgxfi")]
+visible = false
+
+[node name="GameOverManager" type="Node" parent="." unique_id=476072046]
+script = ExtResource("7_5f3p6")
 
 [node name="WarningStartTimer" type="Timer" parent="." unique_id=566706484]
 wait_time = 20.0
