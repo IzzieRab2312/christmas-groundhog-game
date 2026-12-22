@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://uijo1ksj7uup"]
+
+[ext_resource type="Script" uid="uid://ddt1pasqf6hhl" path="res://Scripts/main.gd" id="1_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://c5jfh5lownhhf" path="res://Scenes/rigid_body_2d.tscn" id="2_kry3j"]
+[ext_resource type="PackedScene" uid="uid://dsce3vw7kkja4" path="res://Scenes/hud.tscn" id="3_21xkr"]
+[ext_resource type="PackedScene" uid="uid://dgh0vbsd36cvg" path="res://Scenes/minijuego.tscn" id="4_6bp64"]
+
+[node name="Main" type="Node" unique_id=864467749]
+script = ExtResource("1_jjvhh")
+mob_scene = ExtResource("2_kry3j")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=889946245]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14475662, 0.27539063, 0.15534857, 1)
+
+[node name="HUD" parent="." unique_id=1687193185 instance=ExtResource("3_21xkr")]
+
+[node name="Minijuego" parent="." unique_id=39629358 instance=ExtResource("4_6bp64")]
+speed = 369
+
+[node name="MobTimer" type="Timer" parent="." unique_id=531997401]
+wait_time = 0.5
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1614254022]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=13682574]
+position = Vector2(570, 580)
+
+[node name="GameTimer" type="Timer" parent="." unique_id=1834495486]
+wait_time = 15.0
+one_shot = true
+
+[connection signal="start_game" from="HUD" to="." method="new_game"]
+[connection signal="regalo_cogido" from="Minijuego" to="." method="_on_minijuego_regalo_cogido"]
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]

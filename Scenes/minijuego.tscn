@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dgh0vbsd36cvg"]
+
+[ext_resource type="Texture2D" uid="uid://beljypa7j1f2u" path="res://assets/sprites/knight.png" id="1_u44br"]
+[ext_resource type="Script" uid="uid://c0acsqlbac6sg" path="res://Scripts/minijuego.gd" id="1_vh7pw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u44br"]
+atlas = ExtResource("1_u44br")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ado57"]
+atlas = ExtResource("1_u44br")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qq3e3"]
+atlas = ExtResource("1_u44br")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0u6sa"]
+atlas = ExtResource("1_u44br")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vh7pw"]
+atlas = ExtResource("1_u44br")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjeg2"]
+atlas = ExtResource("1_u44br")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_av6go"]
+atlas = ExtResource("1_u44br")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8iqf"]
+atlas = ExtResource("1_u44br")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ado57"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u44br")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ado57")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qq3e3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0u6sa")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vh7pw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjeg2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_av6go")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q8iqf")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qq3e3"]
+radius = 6.0
+
+[node name="Minijuego" type="Area2D" unique_id=39629358]
+position = Vector2(600, 0)
+scale = Vector2(6, 6)
+script = ExtResource("1_vh7pw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=542019549]
+sprite_frames = SubResource("SpriteFrames_ado57")
+animation = &"run"
+autoplay = "walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=726443504]
+position = Vector2(-1, 0)
+shape = SubResource("CircleShape2D_qq3e3")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

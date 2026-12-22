@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c5jfh5lownhhf"]
+
+[ext_resource type="Texture2D" uid="uid://dg28aliyj43jy" path="res://assets/sprites/world_tileset.png" id="1_21ylf"]
+[ext_resource type="Script" uid="uid://d3tp6mik8qp5x" path="res://Scripts/regalo.gd" id="1_cyd7m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jiowd"]
+atlas = ExtResource("1_21ylf")
+region = Rect2(112, 80, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l1n7p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jiowd")
+}],
+"loop": 1,
+"name": &"present",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2x7xp"]
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=248075600 groups=["regalos"]]
+collision_mask = 0
+gravity_scale = 0.3
+script = ExtResource("1_cyd7m")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=542461453]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_l1n7p")
+animation = &"present"
+frame_progress = 0.70566064
+speed_scale = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=739062766]
+scale = Vector2(5, 5)
+shape = SubResource("RectangleShape2D_2x7xp")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1343519152]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
